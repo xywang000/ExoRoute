@@ -24,8 +24,6 @@ ExoRoute generates egocentric videos from a single exocentric video, without tar
 
 <p align="center">
   <img src="assets/demo.gif" width="100%" alt="ExoRoute demos">
-  <br>
-  <sub>Generated from the exocentric input alone; ground truth is shown for reference only.</sub>
 </p>
 
 <p align="center">

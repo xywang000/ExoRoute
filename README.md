@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.png" width="100%" alt="ExoRoute">
+<img src="assets/banner.gif" width="100%" alt="ExoRoute">
 
 <br>
 

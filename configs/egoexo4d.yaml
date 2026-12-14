@@ -1,0 +1,59 @@
+# ExoRoute configuration: EgoExo4D. Replace the placeholder paths before use.
+model_path: checkpoints/Wan2.2-TI2V-5B
+vae_path: checkpoints/Wan2.2-TI2V-5B/Wan2.2_VAE.pth
+output_dir: outputs/exoroute_egoexo4d
+resume_ckpt: null
+datadir: data/egoexo4d
+
+train:
+  vlm_exo_path: qwen_features/train
+  ego_path: ego_frames/train
+  exo_path: exo_frames/train
+
+test:
+  vlm_exo_path: qwen_features/test
+  ego_path: ego_frames/test
+  exo_path: exo_frames/test
+
+num_frames: 17
+height: 320
+width: 320
+num_workers: 4
+
+batch_size: 2
+gradient_accumulation_steps: 4
+lr: 5.0e-5
+lr_scheduler: cosine
+lr_warmup_steps: 1000
+lr_min_ratio: 0.1
+total_iters: 200000
+save_every: 20000
+bf16: true
+gradient_checkpointing: true
+seed: 42
+
+sample_shift: 5.0      # generation
+guidance_scale: 2.0    # generation
+
+lora_rank: 64
+lora_alpha: 64.0
+train_lora: true
+ffn_lora: true
+ffn_lora_rank: 64
+ffn_lora_alpha: 64.0
+train_norm: false
+
+context_mode: learned
+num_task_tokens: 8
+text_dim: 4096
+
+exo_condition:
+  feature_key: hidden_m12_promptfirst_tsd
+  vlm_dim: 4096
+  num_tokens: 100
+  context_dim: 3072
+  inject_blocks_start: 8
+  inject_blocks_end: 23
+  gate_init: 1.0
+
+cond_dropout_prob: 0.10
